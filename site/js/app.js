@@ -3294,14 +3294,14 @@ Para escalar mesmo assim, escreva o motivo. A escala vai mostrar "Conflito autor
       <p class="yb-church">${u(e.name)}</p>
       <h1 class="yb-title">Nossa Igreja<br>em ${s}</h1>
       ${t.theme?`<p class="yb-theme">${u(t.theme)}</p>`:""}
-      ${t.verse?`<blockquote class="yb-verse">${u(t.verse)}${t.verse_ref?`<cite>${u(t.verse_ref)}</cite>`:""}</blockquote>`:""}
+      ${t.verse?`<blockquote class="yb-verse">${u(t.verse)}${t.verse_ref?`<cite>${u(t.verse_ref)}</cite>`:""}</blockquote>`:t.verse_ref?`<p class="yb-ref">${u(t.verse_ref)}</p>`:""}
       <div class="yb-qr-box"><div class="yb-qr" data-qr="${u(Xn(e.slug))}"></div><small>Aplicativo da igreja</small></div>
     </div>`,"yb-cover"),i("",""),t.pastoral&&i("Palavra pastoral",`${c("Palavra pastoral")}<h2>Palavra pastoral</h2><div class="yb-text">${l(t.pastoral)}</div>${t.pastoral_sign?`<p class="yb-sign">${u(t.pastoral_sign)}</p>`:""}`),(t.mission||t.vision||t.values)&&i("Quem somos",`${c("Quem somos")}<h2>Quem somos</h2>
       ${t.mission?`<section class="yb-box"><h3>Miss\xE3o</h3>${l(t.mission)}</section>`:""}
       ${t.vision?`<section class="yb-box"><h3>Vis\xE3o</h3>${l(t.vision)}</section>`:""}
       ${t.values?`<section class="yb-box"><h3>Valores</h3><ul class="yb-dots">${Un(t.values).map(g=>`<li>${u(g)}</li>`).join("")}</ul></section>`:""}`),t.theme||t.pillars){let g=Un(t.pillars).map(b=>{let w=b.indexOf(":");return w>0?[b.slice(0,w).trim(),b.slice(w+1).trim()]:[b,""]});i(`Tema de ${s}`,`${c(`Tema de ${s}`)}<h2>Tema de ${s}</h2>
       ${t.theme?`<p class="yb-theme big">${u(t.theme)}</p>`:""}
-      ${t.verse?`<blockquote class="yb-verse">${u(t.verse)}${t.verse_ref?`<cite>${u(t.verse_ref)}</cite>`:""}</blockquote>`:""}
+      ${t.verse?`<blockquote class="yb-verse">${u(t.verse)}${t.verse_ref?`<cite>${u(t.verse_ref)}</cite>`:""}</blockquote>`:t.verse_ref?`<p class="yb-ref">${u(t.verse_ref)}</p>`:""}
       ${g.length?`<div class="yb-pillars">${g.map(([b,w],_)=>`<section><span class="yb-num">${_+1}</span><h3>${u(b)}</h3>${w?`<p>${u(w)}</p>`:""}</section>`).join("")}</div>`:""}`)}for(let[g,b]of Zw){let w=o.filter(_=>_.kind===g);$p(w,_=>3+Math.ceil((_.description||"").length/90),34).forEach((_,C)=>i(C?"":b,`${c(b)}<h2>${u(b)}</h2>
         <div class="yb-groups">${_.map(A=>`<section class="yb-group">${bp(A)}<div><h3>${u(A.name)}${A.short_name?` <small>(${u(A.short_name)})</small>`:""}</h3>${A.description?`<p>${u(A.description)}</p>`:""}</div></section>`).join("")}</div>`))}let d=t.calendar_title||`Calend\xE1rio de ${s}`;for(let g=0;g<12;g++)i(g?"":d,`${c(d)}${t0(s,g,a.events||[])}`,"yb-month-page");let p=g=>{let b=g.people.filter(_=>_.title),w=g.people.filter(_=>!_.title);return`<section class="yb-lead">
       <h3>${bp(g,"small")}${u(g.name)}</h3>
