@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 6 * * *"
   workflow_dispatch:
+    inputs:
+      testar_aviso:
+        description: 'Mandar um aviso de teste para o celular da conta do app'
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -34,3 +39,27 @@ jobs:
           while read -r id; do
             gh api -X PUT "repos/$REPO/actions/workflows/$id/enable" && echo "religado: $id"
           done
+
+  vigiar:
+    needs: ping
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --no-save --no-audit --no-fund --no-package-lock web-push@3.6.7 nodemailer@6.10.1
+      - run: node robos/avisar-falha.mjs ${{ inputs.testar_aviso && 'teste' || 'vigiar' }}
+        env:
+          BANCO: ${{ needs.ping.result }}
+          SITE_URL: https://igreja-conecta.github.io/igreja-conecta
+          ENVIO_SECRET: ${{ secrets.ENVIO_SECRET }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          GMAIL_USER: ${{ vars.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GH_TOKEN: ${{ github.token }}
