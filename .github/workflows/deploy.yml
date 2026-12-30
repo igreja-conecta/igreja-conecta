@@ -25,7 +25,7 @@ jobs:
       - id: compare
         run: node robos/igrejas-mudaram.mjs
         env:
-          SITE_URL: https://igreja-conecta.github.io/igreja-conecta
+          SITE_URL: https://1ipc.com.br
 
   deploy:
     needs: [check]

@@ -57,7 +57,7 @@ jobs:
       - run: node robos/avisar-falha.mjs ${{ inputs.testar_aviso && 'teste' || 'vigiar' }}
         env:
           BANCO: ${{ needs.ping.result }}
-          SITE_URL: https://igreja-conecta.github.io/igreja-conecta
+          SITE_URL: https://1ipc.com.br
           ENVIO_SECRET: ${{ secrets.ENVIO_SECRET }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           GMAIL_USER: ${{ vars.GMAIL_USER }}
